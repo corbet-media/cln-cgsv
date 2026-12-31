@@ -2,7 +2,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use cgs::noun::{Input, MarkKind, Money, Rights, ThirdParty, is_work_path};
+use cgs::noun::{Input, MarkKind, Money, is_work_path};
+pub use cgs::rights::{BriefRights, BriefThirdParty};
 use cgs::{Refusal, Result};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -12,84 +13,6 @@ pub const KIND: &str = "virtual.scene";
 
 /// Contract part kinds `virtual.scene` may order (`KINDS.md` row `v`).
 pub const CONTRACT_PART_KINDS: [&str; 3] = ["cad.part", "image.picture", "sound.effect"];
-
-/// Third-party asset or licence entry declared on the brief.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct BriefThirdParty {
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub what: String,
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub license: String,
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub source: String,
-}
-
-/// Rights carried into `CreationInfo.rights`, stated explicitly by whoever orders.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct BriefRights {
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub holder: String,
-    /// An SPDX licence expression.
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub license: String,
-    /// ISO 3166-1 alpha-2 codes, or `001` for the world.
-    #[schemars(length(min = 1))]
-    pub territories: Vec<String>,
-    #[schemars(length(min = 1), regex(pattern = r"\S"))]
-    pub audience: String,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub third_party: Vec<BriefThirdParty>,
-}
-
-impl BriefRights {
-    fn collect_faults(&self, faults: &mut Vec<String>) {
-        if self.holder.trim().is_empty() {
-            faults.push("rights.holder: must not be blank (state the rights holder)".to_owned());
-        }
-        if self.license.trim().is_empty() {
-            faults.push("rights.license: must not be blank (state an SPDX licence)".to_owned());
-        }
-        if self.audience.trim().is_empty() {
-            faults.push("rights.audience: must not be blank (state intended audience)".to_owned());
-        }
-        if self.territories.is_empty() || self.territories.iter().any(|t| t.trim().is_empty()) {
-            faults.push(
-                "rights.territories: list at least one territory (e.g. [\"001\"])".to_owned(),
-            );
-        }
-        for (i, tp) in self.third_party.iter().enumerate() {
-            if tp.what.trim().is_empty() {
-                faults.push(format!("rights.thirdParty[{i}].what: must not be blank"));
-            }
-            if tp.license.trim().is_empty() {
-                faults.push(format!("rights.thirdParty[{i}].license: must not be blank"));
-            }
-            if tp.source.trim().is_empty() {
-                faults.push(format!("rights.thirdParty[{i}].source: must not be blank"));
-            }
-        }
-    }
-
-    pub fn to_cgs_rights(&self) -> Rights {
-        Rights {
-            holder: self.holder.clone(),
-            license: self.license.clone(),
-            territories: self.territories.clone(),
-            audience: self.audience.clone(),
-            third_party: self
-                .third_party
-                .iter()
-                .map(|tp| ThirdParty {
-                    what: tp.what.clone(),
-                    license: tp.license.clone(),
-                    source: tp.source.clone(),
-                })
-                .collect(),
-        }
-    }
-}
 
 /// Spatial envelope in metres (`m`, right-handed glTF +Y up).
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -920,7 +843,7 @@ impl SceneBrief {
         }
         brief.rights.collect_faults(&mut faults);
 
-        finish_faults(faults)?;
+        cgs::raw::refuse_faults(faults)?;
         Ok(brief)
     }
 }
@@ -943,14 +866,6 @@ fn check_finite_triple(prefix: &str, vals: [f64; 3], faults: &mut Vec<String>) {
         if !val.is_finite() {
             faults.push(format!("{prefix}[{idx}]: must be finite (got {val})"));
         }
-    }
-}
-
-fn finish_faults(faults: Vec<String>) -> Result<()> {
-    if faults.is_empty() {
-        Ok(())
-    } else {
-        Err(Refusal::invalid(faults.join("; ")))
     }
 }
 
@@ -1079,16 +994,6 @@ pub fn validate(kind: &str, map: &Map<String, Value>, rough: bool) -> Result<()>
     }
 }
 
-fn finalize_rights_schema(schema: &mut Value) {
-    if let Some(territories) = schema
-        .pointer_mut("/$defs/BriefRights/properties/territories/items")
-        .and_then(Value::as_object_mut)
-    {
-        territories.insert("minLength".to_owned(), json!(1));
-        territories.insert("pattern".to_owned(), json!(r"\S"));
-    }
-}
-
 pub fn example_brief() -> Value {
     json!({
         "title": "Pump gallery showcase",
@@ -1145,7 +1050,7 @@ pub fn schema_for(kind: &str) -> Result<Value> {
         )));
     }
     let mut s = schemars::schema_for!(SceneBrief).to_value();
-    finalize_rights_schema(&mut s);
+    cgs::rights::require_nonblank_territories(&mut s);
     if let Some(obj) = s.as_object_mut() {
         obj.insert("examples".to_owned(), Value::Array(vec![example_brief()]));
     }

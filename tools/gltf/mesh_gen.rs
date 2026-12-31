@@ -3,7 +3,7 @@
 use std::f64::consts::TAU;
 
 use cgsv::brief::{DimensionsM, ObjectPrimitive};
-use cgsv::glb::{GlbModel, add, cross, dot, normalize, sub};
+use cgsv::glb::{add, cross, dot, normalize, sub};
 
 /// Indexed triangle mesh in local coordinates (right-handed `+Y` up, bottom at `y = 0`).
 #[derive(Clone, Debug)]
@@ -473,7 +473,7 @@ pub fn extract_imported_glb(
     bytes: &[u8],
     uv_tile_override_m: Option<f64>,
 ) -> Result<ImportedMesh, String> {
-    let model = GlbModel::parse(bytes)?;
+    let model = cgsv::glb::parse(bytes)?;
     let world = model.world_meshes();
     if world.is_empty() {
         return Err("imported GLB contains no meshes".to_owned());
@@ -481,7 +481,7 @@ pub fn extract_imported_glb(
     let mut lo = [f64::INFINITY; 3];
     let mut hi = [f64::NEG_INFINITY; 3];
     for wm in &world {
-        for p in &wm.positions_m {
+        for p in &wm.positions {
             for k in 0..3 {
                 lo[k] = lo[k].min(p[k]);
                 hi[k] = hi[k].max(p[k]);
@@ -495,14 +495,14 @@ pub fn extract_imported_glb(
     let shift = [-0.5 * (lo[0] + hi[0]), -lo[1], -0.5 * (lo[2] + hi[2])];
     let mut out = MeshData::new();
     for wm in &world {
-        let has_normals = wm.normals.len() == wm.positions_m.len();
-        let has_uvs = uv_tile_override_m.is_none() && wm.uvs.len() == wm.positions_m.len();
+        let has_normals = wm.normals.len() == wm.positions.len();
+        let has_uvs = uv_tile_override_m.is_none() && wm.uvs.len() == wm.positions.len();
         let tile_m = uv_tile_override_m.unwrap_or(1.0);
         for tri in wm.indices.as_chunks::<3>().0 {
             let [i0, i1, i2] = [tri[0] as usize, tri[1] as usize, tri[2] as usize];
-            let p0 = add(wm.positions_m[i0], shift);
-            let p1 = add(wm.positions_m[i1], shift);
-            let p2 = add(wm.positions_m[i2], shift);
+            let p0 = add(wm.positions[i0], shift);
+            let p1 = add(wm.positions[i1], shift);
+            let p2 = add(wm.positions[i2], shift);
             let face_n = unit_or_up(cross(sub(p1, p0), sub(p2, p0)));
             let normals = if has_normals {
                 [

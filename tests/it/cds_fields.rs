@@ -4,7 +4,6 @@ use cgs::kit::Generator as _;
 use cgs::noun::Order;
 use cgs::store::{OrderState, Store as _};
 use cgsv::generator::{USES_TOML, VirtualScene};
-use cgsv::glb::GlbModel;
 use cgsv::plan::ScenePlan;
 use cgsv::style::NEUTRAL_DESCRIPTION;
 use serde_json::{Map, Value, json};
@@ -202,7 +201,7 @@ min-size-mm = 12
         entry_from_toml("cdsb", "atelier-a", &base_toml),
     );
     let (base_plan, base_made, base_outcome) = compile_with_entries(base_entries, None);
-    let base_glb = GlbModel::parse(&base_made.outputs[0].bytes).unwrap();
+    let base_glb = cgsv::glb::parse(&base_made.outputs[0].bytes).unwrap();
     assert_eq!(
         base_glb.root["asset"]["extras"]["brand"]["displayName"],
         "Atelier Alpha"

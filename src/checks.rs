@@ -17,6 +17,7 @@ use crate::glb::{
 };
 use crate::plan::{SCENE_MEDIA_TYPE, ScenePlan};
 use crate::style::ResolvedSceneStyle;
+use cgs::noun::cdsq_answer as ans;
 
 pub const CHECKS: [(&str, ReasonCode); 22] = [
     ("v.format", ReasonCode::Format),
@@ -42,14 +43,6 @@ pub const CHECKS: [(&str, ReasonCode); 22] = [
     ("v.loop", ReasonCode::OffStyle),
     ("v.lights", ReasonCode::Defect),
 ];
-
-fn ans(category: &str, field: &str, measure: &str) -> CdsqAnswer {
-    CdsqAnswer {
-        category: category.to_owned(),
-        field: field.to_owned(),
-        measure: Some(measure.to_owned()),
-    }
-}
 
 fn tone_cdsq_id(id: &str) -> Option<&'static str> {
     match id {
@@ -93,14 +86,7 @@ pub fn cdsq_answers(id: &str) -> Vec<CdsqAnswer> {
 }
 
 pub fn declared() -> Vec<CheckDecl> {
-    CHECKS
-        .iter()
-        .map(|&(id, code)| CheckDecl {
-            id: id.to_owned(),
-            code,
-            answers: cdsq_answers(id),
-        })
-        .collect()
+    cgs::noun::declared_checks(&CHECKS, cdsq_answers)
 }
 
 struct SceneCheck(&'static str, ReasonCode);
@@ -153,7 +139,7 @@ fn parse_glb(made: &Made) -> Result<GlbModel, Finding> {
             scene.media_type
         )));
     }
-    GlbModel::parse(&scene.bytes).map_err(|e| {
+    crate::glb::parse(&scene.bytes).map_err(|e| {
         Finding::Faults(vec![Fault::new(
             format!("invalid GLB scene: {e}"),
             "export a valid binary glTF 2.0 container",
@@ -421,7 +407,7 @@ fn check_format(made: &Made) -> Finding {
             "write non-empty GLB bytes",
         )]);
     }
-    match GlbModel::parse(&scene.bytes) {
+    match crate::glb::parse(&scene.bytes) {
         Ok(glb) if glb.meshes.is_empty() => Finding::Faults(vec![Fault::new(
             "GLB scene contains 0 meshes",
             "export at least one mesh primitive in the GLB scene",
@@ -453,7 +439,7 @@ fn check_bounds(made: &Made, make: &Make<'_>) -> Finding {
     let mut union_lo = [f64::INFINITY; 3];
     let mut union_hi = [f64::NEG_INFINITY; 3];
     for m in &meshes {
-        let Some((lo, hi)) = mesh_aabb(&m.positions_m) else {
+        let Some((lo, hi)) = mesh_aabb(&m.positions) else {
             faults.push(Fault::new(
                 format!("mesh {:?} has no vertices", m.name),
                 "export non-empty vertex positions",
@@ -946,7 +932,7 @@ fn check_marking_depth(made: &Made, style: &ResolvedSceneStyle) -> Finding {
             min_d = min_d.min(mesh_min_distance_m(m, h));
         }
         // Attached relief touches host (`min_d ~ 0`) with thickness >= want_m, or floating label >= want_m.
-        let Some((lo, hi)) = mesh_aabb(&m.positions_m) else {
+        let Some((lo, hi)) = mesh_aabb(&m.positions) else {
             continue;
         };
         let min_extent = (hi[0] - lo[0]).min(hi[1] - lo[1]).min(hi[2] - lo[2]);
@@ -1039,7 +1025,7 @@ fn check_grounding(made: &Made) -> Finding {
     let mut queue = VecDeque::new();
     let mut exempt = vec![false; meshes.len()];
     for (idx, m) in meshes.iter().enumerate() {
-        let Some((lo, _)) = mesh_aabb(&m.positions_m) else {
+        let Some((lo, _)) = mesh_aabb(&m.positions) else {
             continue;
         };
         if let Some(p) = &plan
@@ -1076,7 +1062,7 @@ fn check_grounding(made: &Made) -> Finding {
     let mut faults = Vec::new();
     for (idx, m) in meshes.iter().enumerate() {
         if !grounded[idx] && !exempt[idx] {
-            let min_y = mesh_aabb(&m.positions_m).map_or(0.0, |(lo, _)| lo[1]);
+            let min_y = mesh_aabb(&m.positions).map_or(0.0, |(lo, _)| lo[1]);
             faults.push(
                 Fault::new(
                     format!(
@@ -1113,14 +1099,14 @@ fn check_uv_density(made: &Made) -> Finding {
     let mut degen_area = 0.0_f64;
     let mut has_any_uvs = false;
     for m in glb.world_meshes() {
-        if m.uvs.len() != m.positions_m.len() || m.uvs.is_empty() {
+        if m.uvs.len() != m.positions.len() || m.uvs.is_empty() {
             continue;
         }
         has_any_uvs = true;
         for c in m.indices.as_chunks::<3>().0 {
-            let p0 = m.positions_m[c[0] as usize];
-            let p1 = m.positions_m[c[1] as usize];
-            let p2 = m.positions_m[c[2] as usize];
+            let p0 = m.positions[c[0] as usize];
+            let p1 = m.positions[c[1] as usize];
+            let p2 = m.positions[c[2] as usize];
             let uv0 = m.uvs[c[0] as usize];
             let uv1 = m.uvs[c[1] as usize];
             let uv2 = m.uvs[c[2] as usize];

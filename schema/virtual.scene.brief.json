@@ -154,7 +154,7 @@
     },
     "BriefThirdParty": {
       "additionalProperties": false,
-      "description": "Third-party asset or licence entry declared on the brief.",
+      "description": "Third-party rights entry declared on the brief.",
       "properties": {
         "license": {
           "minLength": 1,

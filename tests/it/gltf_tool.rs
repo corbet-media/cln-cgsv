@@ -1729,7 +1729,7 @@ fn imported_sphere_preserves_smooth_vertex_normals_and_manifests_parse() {
         [0.0, 45f64.to_radians().sin(), 0.0, 45f64.to_radians().cos()],
         [2.0, 1.0, 0.5],
     );
-    let gm = cgsv::glb::GlbModel::parse(&scaled_rot_gltf).unwrap();
+    let gm = cgsv::glb::parse(&scaled_rot_gltf).unwrap();
     let wm = &gm.world_meshes()[0];
     // Original face normal [+1,0,0] rotated +90 deg around +Y -> [0,0,-1].
     assert!(
@@ -1738,7 +1738,7 @@ fn imported_sphere_preserves_smooth_vertex_normals_and_manifests_parse() {
         wm.normals[0]
     );
     scaled_rot_gltf = build_rotated_scaled_cube_glb([0.0, 0.0, 0.0, 1.0], [-1.0, 1.0, 1.0]);
-    let gm_ref = cgsv::glb::GlbModel::parse(&scaled_rot_gltf).unwrap();
+    let gm_ref = cgsv::glb::parse(&scaled_rot_gltf).unwrap();
     let wm_ref = &gm_ref.world_meshes()[0];
     assert!(
         wm_ref.normals[0][0] < -0.9,

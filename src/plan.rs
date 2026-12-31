@@ -2,10 +2,7 @@
 //! (`cad.part`, `image.picture`, `sound.effect`) into a deterministic [`ScenePlan`].
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::os::unix::fs::DirBuilderExt as _;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::path::Path;
 
 use cgs::kit::{InputBlob, Make, PartsCall};
 use cgs::noun::{Mark, MarkKind, MarkPosition, is_work_path};
@@ -43,44 +40,6 @@ pub struct ToolResult {
     pub scene_media_type: String,
     #[serde(default)]
     pub marks: Vec<ToolMark>,
-}
-
-/// Exclusive mode-`0700` temporary work directory removed automatically on drop.
-pub struct TempDir(PathBuf);
-
-impl TempDir {
-    pub fn new(label: &str) -> Result<Self> {
-        static NEXT: AtomicU64 = AtomicU64::new(0);
-        let root = std::env::temp_dir();
-        let pid = std::process::id();
-        let stamp = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .map_or(0, |d| d.as_nanos());
-        for _ in 0..128 {
-            let id = NEXT.fetch_add(1, Ordering::Relaxed);
-            let path = root.join(format!("cgsv-{label}-{pid}-{stamp:x}-{id}"));
-            let mut builder = std::fs::DirBuilder::new();
-            builder.mode(0o700);
-            match builder.create(&path) {
-                Ok(()) => return Ok(Self(path)),
-                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
-                Err(e) => return Err(Refusal::unavailable(format!("{}: {e}", path.display()))),
-            }
-        }
-        Err(Refusal::unavailable(
-            "could not allocate exclusive temporary work directory",
-        ))
-    }
-
-    pub fn path(&self) -> &Path {
-        &self.0
-    }
-}
-
-impl Drop for TempDir {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

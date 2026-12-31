@@ -13,9 +13,10 @@ use cgs_design::LeftOut;
 use serde_json::{Map, json};
 
 use crate::brief::{self, CONTRACT_PART_KINDS, KIND, MarkRole, SceneBrief};
-use crate::plan::{TempDir, ToolMark, ToolResult};
+use crate::plan::{ToolMark, ToolResult};
 use crate::style::ResolvedSceneStyle;
 use crate::{checks, plan};
+use cgs::process::TempDir;
 
 pub const USES_TOML: &str = include_str!("../uses.toml");
 pub const MISTAKES_MD: &str = include_str!("../skill/mistakes.md");

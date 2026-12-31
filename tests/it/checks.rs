@@ -829,7 +829,7 @@ contrast-min = 4.5
             ..GlbExtras::default()
         },
     );
-    let parsed_uv = cgsv::glb::GlbModel::parse(&zero_uv_glb).unwrap();
+    let parsed_uv = cgsv::glb::parse(&zero_uv_glb).unwrap();
     let uv_bv = parsed_uv.root["accessors"][1]["bufferView"]
         .as_u64()
         .unwrap() as usize;
@@ -1067,7 +1067,7 @@ contrast-min = 4.5
             ..GlbExtras::default()
         },
     );
-    let parsed_obj = cgsv::glb::GlbModel::parse(&bad_obj_glb).unwrap();
+    let parsed_obj = cgsv::glb::parse(&bad_obj_glb).unwrap();
     let mut root_obj = parsed_obj.root.clone();
     root_obj["nodes"][0]["extras"] =
         json!({ "cgsvObject": { "title": "Utilize Of Color Plinth" } });

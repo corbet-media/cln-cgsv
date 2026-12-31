@@ -211,8 +211,8 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "cgs"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 dependencies = [
  "cal",
  "cgse",
@@ -231,13 +231,13 @@ dependencies = [
 
 [[package]]
 name = "cgs-colour"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 
 [[package]]
 name = "cgs-convert"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 dependencies = [
  "cal",
  "data-url",
@@ -254,8 +254,8 @@ dependencies = [
 
 [[package]]
 name = "cgs-design"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 dependencies = [
  "cgs",
  "cgs-colour",
@@ -265,9 +265,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cgs-glb"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "cgs-tone"
-version = "0.4.0"
-source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811#ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811"
+version = "0.5.0"
+source = "git+https://git.corbet.ch/corbet-media/cln-cgs.git?rev=00b3db37baebf3a20a932cdb8a46696a62134002#00b3db37baebf3a20a932cdb8a46696a62134002"
 dependencies = [
  "serde",
  "serde_json",
@@ -295,6 +303,7 @@ dependencies = [
  "cgs-colour",
  "cgs-convert",
  "cgs-design",
+ "cgs-glb",
  "cgs-tone",
  "gltf",
  "gltf-json",
