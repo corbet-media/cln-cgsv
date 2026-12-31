@@ -1,0 +1,59 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000009",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "Vitrine archival display",
+    "summary": "Opaque gallery pedestal crowned by a separate translucent protective dome and optical prism.",
+    "mode": "world",
+    "bounds": { "x": 5.0, "y": 3.5, "z": 5.0 },
+    "places": [
+      {
+        "id": "inspect-front",
+        "title": "Front inspection mark",
+        "kind": "viewpoint",
+        "positionM": [0.0, 0.0, 1.8],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "pedestal",
+        "title": "Archival cabinet base",
+        "primitive": "box",
+        "sizeM": { "x": 1.0, "y": 0.9, "z": 1.0 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true
+      },
+      {
+        "id": "artifact-block",
+        "title": "Opaque specimen prism",
+        "primitive": "box",
+        "sizeM": { "x": 0.35, "y": 0.35, "z": 0.35 },
+        "positionM": [0.0, 0.9, 0.0],
+        "supportId": "pedestal",
+        "accent": true
+      },
+      {
+        "id": "glass-hood",
+        "title": "Transparent side sight glass",
+        "primitive": "box",
+        "sizeM": { "x": 0.06, "y": 0.4, "z": 0.8 },
+        "positionM": [0.42, 0.9, 0.0],
+        "supportId": "pedestal",
+        "opacity": "transparent"
+      }
+    ],
+    "lights": [
+      {
+        "id": "vitrine-key",
+        "kind": "directional",
+        "positionM": [2.0, 3.0, 2.5],
+        "targetM": [0.0, 1.0, 0.0],
+        "intensity": 1.9
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:08:00.000Z[UTC]"
+}

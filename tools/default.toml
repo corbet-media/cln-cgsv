@@ -1,0 +1,5 @@
+contract = 1
+
+[kind."virtual.scene"]
+tool = "gltf"
+reason = "Pure safe Rust binary glTF 2.0 (.glb) serializer via gltf-json with zero external runtime tools or GPU dependencies."

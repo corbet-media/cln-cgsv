@@ -1,0 +1,58 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000008",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "Acoustic listening corridor",
+    "summary": "Exhibition passage framed by spaced acoustic fins and an anchored listening marker.",
+    "mode": "world",
+    "bounds": { "x": 6.0, "y": 3.5, "z": 12.0 },
+    "places": [
+      {
+        "id": "listen-spot",
+        "title": "Listening bench zone",
+        "kind": "zone",
+        "positionM": [0.0, 0.0, 0.0],
+        "extentM": { "x": 1.8, "y": 2.2, "z": 3.0 }
+      }
+    ],
+    "objects": [
+      {
+        "id": "baffle-left",
+        "title": "West acoustic fin",
+        "primitive": "box",
+        "sizeM": { "x": 0.15, "y": 2.4, "z": 2.4 },
+        "positionM": [-1.8, 0.0, 0.0],
+        "grounded": true
+      },
+      {
+        "id": "baffle-right",
+        "title": "East acoustic fin",
+        "primitive": "box",
+        "sizeM": { "x": 0.15, "y": 2.4, "z": 2.4 },
+        "positionM": [1.8, 0.0, 0.0],
+        "grounded": true
+      },
+      {
+        "id": "listen-bench",
+        "title": "Gallery timber bench",
+        "primitive": "box",
+        "sizeM": { "x": 1.4, "y": 0.45, "z": 0.5 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "accent": true
+      }
+    ],
+    "lights": [
+      {
+        "id": "corridor-fill",
+        "kind": "point",
+        "positionM": [0.0, 2.8, 0.0],
+        "intensity": 1.8,
+        "rangeM": 7.0
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:07:00.000Z[UTC]"
+}

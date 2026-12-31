@@ -1,0 +1,62 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000004",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "Hologram turbine core",
+    "summary": "Volumetric hologram showcase with a grounded emitter ring, translucent core sphere, and orbital tour.",
+    "mode": "hologram",
+    "bounds": { "x": 3.0, "y": 2.5, "z": 3.0 },
+    "places": [
+      {
+        "id": "viewer-front",
+        "title": "Primary hologram observer",
+        "kind": "viewpoint",
+        "positionM": [0.0, 0.0, 1.2],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "emitter-ring",
+        "title": "Emitter base cylinder",
+        "primitive": "cylinder",
+        "sizeM": { "x": 0.9, "y": 0.16, "z": 0.9 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "emissive": true
+      },
+      {
+        "id": "turbine-core",
+        "title": "Translucent core shell",
+        "primitive": "sphere",
+        "sizeM": { "x": 0.56, "y": 0.56, "z": 0.56 },
+        "positionM": [0.0, 0.16, 0.0],
+        "supportId": "emitter-ring",
+        "opacity": "translucent",
+        "accent": true
+      }
+    ],
+    "lights": [
+      {
+        "id": "core-point",
+        "kind": "point",
+        "positionM": [0.0, 1.4, 0.8],
+        "intensity": 1.6,
+        "rangeM": 4.0
+      }
+    ],
+    "camera": {
+      "positionM": [0.0, 0.9, 1.8],
+      "targetM": [0.0, 0.45, 0.0],
+      "fovDeg": 48.0,
+      "waypoints": [
+        { "atS": 0.0, "positionM": [0.0, 0.9, 1.8], "targetM": [0.0, 0.45, 0.0] },
+        { "atS": 3.0, "positionM": [1.8, 0.9, 0.0], "targetM": [0.0, 0.45, 0.0] },
+        { "atS": 6.0, "positionM": [0.0, 0.9, 1.8], "targetM": [0.0, 0.45, 0.0] }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:03:00.000Z[UTC]"
+}

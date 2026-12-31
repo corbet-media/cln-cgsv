@@ -1,0 +1,19 @@
+contract = 1
+about = "Light neutral gallery look tokens for cgsv line testing."
+state = "draft"
+
+[fields]
+polarity = "light"
+ground = "#ECE9E2"
+surface = "#FAF9F6"
+surface-alt = "#E2DED5"
+ink = "#1C1F24"
+ink-muted = "#4B525C"
+accent = "#0072B2"
+accent-ink = "#FFFFFF"
+border = "#CBD5E1"
+palette = ["#0072B2", "#D55E00", "#007A5A", "#CC79A7"]
+radius = 8
+border-width = 1
+elevation = "flat"
+type-base = 16

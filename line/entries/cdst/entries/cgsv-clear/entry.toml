@@ -1,0 +1,16 @@
+contract = 1
+about = "Clear museum signage tone for cgsv line testing."
+state = "draft"
+
+[fields]
+character = ["clear", "direct"]
+signature = "Short object labels with concrete dimensions."
+never = ["hype"]
+language-tag = "en-GB"
+formality = "neutral"
+warmth = "neutral"
+directness = "direct"
+written-for = "ui"
+vocabulary = "technical"
+prefer-words = ["utilize -> use"]
+heading-case = "sentence"

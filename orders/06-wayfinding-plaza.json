@@ -1,0 +1,60 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000006",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "Campus wayfinding plaza",
+    "summary": "Outdoor-scaled courtyard with two spaced bollards, a directional signpost, and twin waypoints.",
+    "mode": "world",
+    "bounds": { "x": 16.0, "y": 6.0, "z": 16.0 },
+    "places": [
+      {
+        "id": "south-approach",
+        "title": "South plaza entry",
+        "kind": "viewpoint",
+        "positionM": [0.0, 0.0, 5.5],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "bollard-west",
+        "title": "West illuminated bollard",
+        "primitive": "cylinder",
+        "sizeM": { "x": 0.28, "y": 1.0, "z": 0.28 },
+        "positionM": [-2.2, 0.0, 1.0],
+        "grounded": true,
+        "emissive": true
+      },
+      {
+        "id": "bollard-east",
+        "title": "East illuminated bollard",
+        "primitive": "cylinder",
+        "sizeM": { "x": 0.28, "y": 1.0, "z": 0.28 },
+        "positionM": [2.2, 0.0, 1.0],
+        "grounded": true,
+        "emissive": true
+      },
+      {
+        "id": "signpost",
+        "title": "Wayfinding pylon",
+        "primitive": "box",
+        "sizeM": { "x": 0.9, "y": 2.6, "z": 0.25 },
+        "positionM": [0.0, 0.0, -2.0],
+        "grounded": true,
+        "accent": true
+      }
+    ],
+    "lights": [
+      {
+        "id": "daylight",
+        "kind": "directional",
+        "positionM": [6.0, 10.0, 5.0],
+        "targetM": [0.0, 0.0, 0.0],
+        "intensity": 2.5
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:05:00.000Z[UTC]"
+}

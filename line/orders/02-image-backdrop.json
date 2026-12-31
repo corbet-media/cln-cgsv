@@ -1,0 +1,80 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000102",
+  "kind": "virtual.scene",
+  "zone": "private",
+  "entries": {
+    "brand": "cgsv-atelier",
+    "look": "cgsv-gallery",
+    "tone": "cgsv-clear"
+  },
+  "brief": {
+    "title": "Exhibition image backdrop wall",
+    "summary": "Exhibition bay pairing a textured central plinth and a wall mural from image.picture.",
+    "mode": "world",
+    "bounds": { "x": 8.0, "y": 4.0, "z": 8.0 },
+    "places": [
+      {
+        "id": "wall-zone",
+        "title": "North backdrop zone",
+        "kind": "zone",
+        "positionM": [0.0, 1.0, -3.2],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "plinth",
+        "title": "Display plinth",
+        "primitive": "box",
+        "sizeM": { "x": 1.0, "y": 0.8, "z": 1.0 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "accent": false
+      }
+    ],
+    "backdrops": [
+      {
+        "id": "north-mural",
+        "partRole": "wall-mural",
+        "placeId": "wall-zone",
+        "tileSizeM": 1.0
+      }
+    ],
+    "parts": [
+      {
+        "role": "wall-mural",
+        "kind": "image.picture",
+        "placeId": "wall-zone",
+        "brief": {
+          "title": "Gallery exhibition wall mural",
+          "picture": "Warm architectural stone courtyard bathed in crisp north window light with geometric brass inlay lines.",
+          "aspect": "4:3",
+          "minWidth": 320,
+          "marks": [
+            { "id": "courtyard", "what": "Architectural courtyard composition", "at": [100, 100, 800, 800] }
+          ],
+          "alt": { "en-GB": "Architectural stone courtyard mural with geometric brass inlay" },
+          "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+          "people": []
+        }
+      }
+    ],
+    "lights": [
+      {
+        "id": "key",
+        "kind": "directional",
+        "positionM": [2.5, 4.5, 3.0],
+        "targetM": [0.0, 0.5, 0.0],
+        "intensity": 2.0
+      }
+    ],
+    "camera": {
+      "positionM": [0.0, 1.5, 3.0],
+      "targetM": [0.0, 0.8, -1.0],
+      "fovDeg": 55.0
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2027-01-05T12:01:00.000Z[UTC]"
+}

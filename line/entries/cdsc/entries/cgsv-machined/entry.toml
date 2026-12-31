@@ -1,0 +1,15 @@
+contract = 1
+about = "Machined aluminium pedestal CAD tokens for cgsv line testing."
+state = "draft"
+
+[fields]
+silhouette = "rectilinear"
+edge-treatment = "chamfer"
+edge-size = 0.5
+structure = "solid"
+material = "aluminium"
+process = "cnc-milling"
+roughness = 0.3
+opacity = "opaque"
+marking-method = "embossed"
+marking-depth = 0.6

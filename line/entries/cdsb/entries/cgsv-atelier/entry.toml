@@ -1,0 +1,15 @@
+contract = 1
+about = "Gallery atelier brand tokens for cgsv line testing."
+state = "draft"
+
+[fields]
+character = ["measured", "exact"]
+signature = "Warm limestone ground with muted slate ink and cobalt accent."
+never = ["neon hues"]
+accent = "#0072B2"
+ground = "#ECE9E2"
+ink = "#1C1F24"
+polarity = "light"
+display-name = "Atelier Exhibition"
+short-name = "Atelier"
+slogan = "Measured three-dimensional form."

@@ -1,0 +1,64 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000005",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "Atelier information kiosk",
+    "summary": "Public lobby kiosk desk paired with a floor welcome zone and branded display totem.",
+    "mode": "world",
+    "bounds": { "x": 10.0, "y": 4.0, "z": 10.0 },
+    "places": [
+      {
+        "id": "lobby-welcome",
+        "title": "Lobby arrival zone",
+        "kind": "zone",
+        "positionM": [0.0, 0.0, 3.2],
+        "extentM": { "x": 3.0, "y": 2.4, "z": 2.0 }
+      },
+      {
+        "id": "north-portal",
+        "title": "Workshop corridor doorway",
+        "kind": "portal",
+        "positionM": [0.0, 0.0, -4.0],
+        "facingDeg": 180.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "kiosk-desk",
+        "title": "Lobby kiosk desk",
+        "primitive": "box",
+        "sizeM": { "x": 1.6, "y": 1.0, "z": 0.7 },
+        "positionM": [-0.8, 0.0, 0.0],
+        "grounded": true
+      },
+      {
+        "id": "sign-totem",
+        "title": "Direction totem pillar",
+        "primitive": "box",
+        "sizeM": { "x": 0.45, "y": 2.1, "z": 0.2 },
+        "positionM": [1.4, 0.0, -0.4],
+        "grounded": true,
+        "accent": true
+      }
+    ],
+    "lights": [
+      {
+        "id": "atrium-ambient",
+        "kind": "ambient",
+        "intensity": 0.8
+      },
+      {
+        "id": "kiosk-spot",
+        "kind": "spot",
+        "positionM": [0.0, 3.5, 1.5],
+        "targetM": [0.2, 1.0, -0.2],
+        "intensity": 2.2,
+        "rangeM": 8.0
+      }
+    ],
+    "notes": "Warm architectural lobby kiosk with generous public circulation.",
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:04:00.000Z[UTC]"
+}

@@ -1,0 +1,53 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000002",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "VR inspection bay",
+    "summary": "Room-scale VR workspace with an ergonomics workbench, floor station, and overhead spot light.",
+    "mode": "vr",
+    "bounds": { "x": 6.0, "y": 3.5, "z": 6.0 },
+    "scaleTag": "measured",
+    "places": [
+      {
+        "id": "vr-origin",
+        "title": "VR play area origin",
+        "kind": "stage",
+        "positionM": [0.0, 0.0, 1.8],
+        "extentM": { "x": 2.4, "y": 2.5, "z": 2.4 },
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "bench",
+        "title": "Inspection workbench",
+        "primitive": "box",
+        "sizeM": { "x": 1.8, "y": 0.85, "z": 0.8 },
+        "positionM": [0.0, 0.0, -0.8],
+        "grounded": true
+      },
+      {
+        "id": "specimen-cone",
+        "title": "Calibration cone",
+        "primitive": "cone",
+        "sizeM": { "x": 0.25, "y": 0.35, "z": 0.25 },
+        "positionM": [0.0, 0.85, -0.8],
+        "supportId": "bench",
+        "accent": true
+      }
+    ],
+    "lights": [
+      {
+        "id": "bay-spot",
+        "kind": "spot",
+        "positionM": [0.0, 3.0, 0.2],
+        "targetM": [0.0, 0.85, -0.8],
+        "intensity": 2.4,
+        "rangeM": 6.0
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:01:00.000Z[UTC]"
+}

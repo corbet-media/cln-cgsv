@@ -1,0 +1,62 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000007",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "Briefing presenter stage",
+    "summary": "Compact auditorium stage with lectern, backdrop screen plane, and a placed speaker actor.",
+    "mode": "world",
+    "bounds": { "x": 12.0, "y": 5.0, "z": 10.0 },
+    "places": [
+      {
+        "id": "stage-center",
+        "title": "Presenter stage mark",
+        "kind": "stage",
+        "positionM": [0.0, 0.0, 0.0],
+        "extentM": { "x": 4.0, "y": 3.0, "z": 3.0 },
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "stage-deck",
+        "title": "Low speaker riser",
+        "primitive": "box",
+        "sizeM": { "x": 4.4, "y": 0.25, "z": 3.0 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true
+      },
+      {
+        "id": "lectern",
+        "title": "Presenter lectern",
+        "primitive": "box",
+        "sizeM": { "x": 0.6, "y": 1.15, "z": 0.5 },
+        "positionM": [-0.9, 0.25, 0.6],
+        "supportId": "stage-deck",
+        "accent": true
+      }
+    ],
+    "actors": [
+      {
+        "id": "host",
+        "name": "Briefing host",
+        "placeId": "stage-center",
+        "positionM": [0.2, 0.25, 0.2],
+        "facingDeg": 0.0,
+        "heightM": 1.72
+      }
+    ],
+    "lights": [
+      {
+        "id": "stage-key",
+        "kind": "spot",
+        "positionM": [1.5, 4.2, 3.5],
+        "targetM": [0.0, 1.2, 0.0],
+        "intensity": 2.6,
+        "rangeM": 10.0
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:06:00.000Z[UTC]"
+}

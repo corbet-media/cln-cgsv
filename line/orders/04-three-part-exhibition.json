@@ -1,0 +1,135 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000104",
+  "kind": "virtual.scene",
+  "zone": "private",
+  "entries": {
+    "brand": "cgsv-atelier",
+    "cad": "cgsv-machined",
+    "look": "cgsv-gallery",
+    "tone": "cgsv-clear"
+  },
+  "brief": {
+    "title": "Full exhibition bay with cad, image, and sound parts",
+    "summary": "Combines a machined CAD plinth, wall image backdrop, and spatial entry chime using mark dependencies.",
+    "mode": "world",
+    "bounds": { "x": 8.0, "y": 4.0, "z": 8.0 },
+    "places": [
+      {
+        "id": "entry",
+        "title": "Exhibition entry",
+        "kind": "viewpoint",
+        "positionM": [0.0, 0.0, 2.5],
+        "facingDeg": 0.0
+      },
+      {
+        "id": "wall-zone",
+        "title": "North mural wall",
+        "kind": "zone",
+        "positionM": [0.0, 1.0, -3.2],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "plinth-part",
+        "title": "Hero pedestal mount",
+        "primitive": "box",
+        "sizeM": { "x": 0.2, "y": 0.14, "z": 0.16 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "partRole": "hero-plinth",
+        "markingLabel": "BAY-1",
+        "accent": true
+      }
+    ],
+    "backdrops": [
+      {
+        "id": "bay-mural",
+        "partRole": "wall-mural",
+        "placeId": "wall-zone",
+        "tileSizeM": 1.0
+      }
+    ],
+    "parts": [
+      {
+        "role": "hero-plinth",
+        "kind": "cad.part",
+        "needsMarks": [
+          { "id": "face:top", "kind": "place" }
+        ],
+        "brief": {
+          "title": "Hero pedestal block",
+          "summary": "Machined rectilinear pedestal block for the center of the exhibition bay.",
+          "shape": "block",
+          "dimensions": { "x": 200.0, "y": 160.0, "z": 140.0 },
+          "features": [
+            {
+              "type": "hole",
+              "id": "center-bore",
+              "face": "top",
+              "atMm": [100.0, 80.0],
+              "diameterMm": 18.0,
+              "through": true
+            }
+          ],
+          "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+        }
+      },
+      {
+        "role": "wall-mural",
+        "kind": "image.picture",
+        "placeId": "wall-zone",
+        "markDeps": [
+          { "part": "hero-plinth", "mark": "face:top" }
+        ],
+        "brief": {
+          "title": "Exhibition hall backdrop mural",
+          "picture": "Warm architectural stone courtyard framed behind an exhibition plinth under soft diffused north light.",
+          "aspect": "4:3",
+          "minWidth": 320,
+          "marks": [
+            { "id": "courtyard", "what": "Courtyard stone facade", "at": [100, 100, 800, 800] }
+          ],
+          "alt": { "en-GB": "Warm stone courtyard backdrop behind the exhibition plinth" },
+          "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+          "people": []
+        }
+      },
+      {
+        "role": "room-chime",
+        "kind": "sound.effect",
+        "placeId": "entry",
+        "markDeps": [
+          { "part": "hero-plinth", "mark": "face:top" }
+        ],
+        "brief": {
+          "title": "Exhibition welcome chime",
+          "event": "notice",
+          "material": "metal",
+          "size": "medium",
+          "force": "medium",
+          "seconds": 1.0,
+          "takes": 1,
+          "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+        }
+      }
+    ],
+    "lights": [
+      {
+        "id": "key",
+        "kind": "directional",
+        "positionM": [3.0, 5.0, 3.5],
+        "targetM": [0.0, 0.3, 0.0],
+        "intensity": 2.0
+      }
+    ],
+    "camera": {
+      "positionM": [0.0, 1.5, 3.0],
+      "targetM": [0.0, 0.3, 0.0],
+      "fovDeg": 55.0
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2027-01-05T12:03:00.000Z[UTC]"
+}

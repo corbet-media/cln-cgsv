@@ -1,0 +1,64 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000103",
+  "kind": "virtual.scene",
+  "entries": {
+    "brand": "cgsv-atelier",
+    "look": "cgsv-gallery",
+    "tone": "cgsv-clear"
+  },
+  "brief": {
+    "title": "Acoustic chime vestibule",
+    "summary": "Entry viewpoint anchored with a spatial sound.effect cue.",
+    "mode": "world",
+    "bounds": { "x": 6.0, "y": 4.0, "z": 6.0 },
+    "places": [
+      {
+        "id": "entry",
+        "title": "Vestibule entry",
+        "kind": "viewpoint",
+        "positionM": [0.0, 0.0, 2.0],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "bell-stand",
+        "title": "Chime column",
+        "primitive": "cylinder",
+        "sizeM": { "x": 0.6, "y": 1.1, "z": 0.6 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "accent": true
+      }
+    ],
+    "parts": [
+      {
+        "role": "room-chime",
+        "kind": "sound.effect",
+        "placeId": "entry",
+        "brief": {
+          "title": "Exhibition room chime",
+          "event": "notice",
+          "material": "metal",
+          "size": "medium",
+          "force": "medium",
+          "seconds": 1.2,
+          "takes": 1,
+          "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+        }
+      }
+    ],
+    "lights": [
+      {
+        "id": "key",
+        "kind": "directional",
+        "positionM": [2.0, 4.0, 3.0],
+        "targetM": [0.0, 0.5, 0.0],
+        "intensity": 2.0
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2027-01-05T12:02:00.000Z[UTC]"
+}

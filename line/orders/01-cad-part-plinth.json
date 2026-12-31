@@ -1,0 +1,81 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000101",
+  "kind": "virtual.scene",
+  "entries": {
+    "brand": "cgsv-atelier",
+    "cad": "cgsv-machined",
+    "look": "cgsv-gallery",
+    "tone": "cgsv-clear"
+  },
+  "brief": {
+    "title": "Exhibition CAD plinth scene",
+    "summary": "Room displaying a machined CAD bracket mounted on the central origin.",
+    "mode": "world",
+    "bounds": { "x": 6.0, "y": 4.0, "z": 6.0 },
+    "places": [
+      {
+        "id": "entry",
+        "title": "Entry viewpoint",
+        "kind": "viewpoint",
+        "positionM": [0.0, 0.0, 2.2],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "plinth-part",
+        "title": "Machined bracket",
+        "primitive": "box",
+        "sizeM": { "x": 0.18, "y": 0.12, "z": 0.14 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "partRole": "hero-bracket",
+        "markingLabel": "MOUNT-A",
+        "accent": true
+      }
+    ],
+    "parts": [
+      {
+        "role": "hero-bracket",
+        "kind": "cad.part",
+        "needsMarks": [
+          { "id": "face:top", "kind": "place" }
+        ],
+        "brief": {
+          "title": "Exhibition plinth bracket",
+          "summary": "Machined rectilinear pedestal bracket for scene mounting.",
+          "shape": "block",
+          "dimensions": { "x": 180.0, "y": 140.0, "z": 120.0 },
+          "features": [
+            {
+              "type": "hole",
+              "id": "center-bore",
+              "face": "top",
+              "atMm": [90.0, 70.0],
+              "diameterMm": 16.0,
+              "through": true
+            }
+          ],
+          "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+        }
+      }
+    ],
+    "lights": [
+      {
+        "id": "key",
+        "kind": "directional",
+        "positionM": [3.0, 5.0, 3.0],
+        "targetM": [0.0, 0.2, 0.0],
+        "intensity": 2.0
+      }
+    ],
+    "camera": {
+      "positionM": [0.0, 1.4, 2.6],
+      "targetM": [0.0, 0.1, 0.0],
+      "fovDeg": 50.0
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2027-01-05T12:00:00.000Z[UTC]"
+}

@@ -1,0 +1,47 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000001",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "Gallery exhibition plinth",
+    "summary": "Walkable exhibition bay featuring a grounded central display plinth and entry viewpoint.",
+    "mode": "world",
+    "bounds": { "x": 8.0, "y": 4.0, "z": 8.0 },
+    "places": [
+      {
+        "id": "entry",
+        "title": "Gallery entry viewpoint",
+        "kind": "viewpoint",
+        "positionM": [0.0, 0.0, 2.8],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "plinth",
+        "title": "Central display plinth",
+        "primitive": "box",
+        "sizeM": { "x": 1.2, "y": 0.9, "z": 1.2 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "accent": true
+      }
+    ],
+    "lights": [
+      {
+        "id": "key",
+        "kind": "directional",
+        "positionM": [3.0, 5.0, 4.0],
+        "targetM": [0.0, 0.5, 0.0],
+        "intensity": 2.0
+      }
+    ],
+    "camera": {
+      "positionM": [0.0, 1.6, 3.2],
+      "targetM": [0.0, 0.7, 0.0],
+      "fovDeg": 55.0
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:00:00.000Z[UTC]"
+}

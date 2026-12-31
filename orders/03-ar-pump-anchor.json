@@ -1,0 +1,51 @@
+{
+  "contract": 1,
+  "order": "0194e164-0000-7000-8000-000000000003",
+  "kind": "virtual.scene",
+  "brief": {
+    "title": "AR pump table anchor",
+    "summary": "Tabletop augmented-reality anchor placing a schematic pump cylinder beside an alignment marker.",
+    "mode": "ar",
+    "bounds": { "x": 2.0, "y": 1.5, "z": 2.0 },
+    "scaleTag": "record",
+    "places": [
+      {
+        "id": "table-anchor",
+        "title": "Tabletop fiducial anchor",
+        "kind": "anchor",
+        "positionM": [0.0, 0.0, 0.0],
+        "facingDeg": 0.0
+      }
+    ],
+    "objects": [
+      {
+        "id": "pump-body",
+        "title": "Schematic pump drum",
+        "primitive": "cylinder",
+        "sizeM": { "x": 0.36, "y": 0.42, "z": 0.36 },
+        "positionM": [0.0, 0.0, 0.0],
+        "grounded": true,
+        "accent": true
+      },
+      {
+        "id": "gauge-post",
+        "title": "Pressure gauge post",
+        "primitive": "box",
+        "sizeM": { "x": 0.14, "y": 0.28, "z": 0.14 },
+        "positionM": [0.42, 0.0, 0.0],
+        "grounded": true
+      }
+    ],
+    "lights": [
+      {
+        "id": "ar-key",
+        "kind": "directional",
+        "positionM": [1.5, 2.5, 1.5],
+        "targetM": [0.0, 0.2, 0.0],
+        "intensity": 1.8
+      }
+    ],
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T10:02:00.000Z[UTC]"
+}

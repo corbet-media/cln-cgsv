@@ -1,0 +1,1163 @@
+{
+  "$defs": {
+    "ActorSpec": {
+      "additionalProperties": false,
+      "description": "Virtual actor placed in the scene, carrying `cdsf` face and `cdsm` motion traits.",
+      "properties": {
+        "facingDeg": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "heightM": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "placeId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "positionM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "positionM"
+      ],
+      "type": "object"
+    },
+    "Amount": {
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "BackdropSpec": {
+      "additionalProperties": false,
+      "description": "Surface texture or backdrop image bound from an input role or contracted `image.picture` part.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "objectId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partRole": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placeId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tileSizeM": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "BriefRights": {
+      "additionalProperties": false,
+      "description": "Rights carried into `CreationInfo.rights`, stated explicitly by whoever orders.",
+      "properties": {
+        "audience": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "holder": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "license": {
+          "description": "An SPDX licence expression.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "territories": {
+          "description": "ISO 3166-1 alpha-2 codes, or `001` for the world.",
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "thirdParty": {
+          "items": {
+            "$ref": "#/$defs/BriefThirdParty"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "BriefThirdParty": {
+      "additionalProperties": false,
+      "description": "Third-party asset or licence entry declared on the brief.",
+      "properties": {
+        "license": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "what": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "what",
+        "license",
+        "source"
+      ],
+      "type": "object"
+    },
+    "CameraSpec": {
+      "additionalProperties": false,
+      "description": "Initial camera pose and optional tour waypoints.",
+      "properties": {
+        "fovDeg": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "positionM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "targetM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "waypoints": {
+          "items": {
+            "$ref": "#/$defs/CameraWaypoint"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "positionM",
+        "targetM"
+      ],
+      "type": "object"
+    },
+    "CameraWaypoint": {
+      "additionalProperties": false,
+      "description": "Timed camera waypoint for guided or orbital tours.",
+      "properties": {
+        "atS": {
+          "format": "double",
+          "type": "number"
+        },
+        "positionM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "targetM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "atS",
+        "positionM",
+        "targetM"
+      ],
+      "type": "object"
+    },
+    "Descriptor": {
+      "additionalProperties": false,
+      "description": "A reference to content: the core of the OCI content descriptor.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "size": {
+          "description": "Bytes.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mediaType",
+        "digest",
+        "size"
+      ],
+      "type": "object"
+    },
+    "Digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "DimensionsM": {
+      "additionalProperties": false,
+      "description": "Spatial envelope in metres (`m`, right-handed glTF +Y up).",
+      "properties": {
+        "x": {
+          "format": "double",
+          "type": "number"
+        },
+        "y": {
+          "format": "double",
+          "type": "number"
+        },
+        "z": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "type": "object"
+    },
+    "Input": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "A creation at a version.",
+          "properties": {
+            "creation": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "version": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "role",
+            "creation",
+            "version"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Bytes already in the store.",
+          "properties": {
+            "descriptor": {
+              "$ref": "#/$defs/Descriptor"
+            },
+            "role": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "role",
+            "descriptor"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "Something an order works from."
+    },
+    "LightKind": {
+      "description": "Physical light emitter kind (only real lights emit).",
+      "enum": [
+        "directional",
+        "point",
+        "spot",
+        "ambient"
+      ],
+      "type": "string"
+    },
+    "LightSpec": {
+      "additionalProperties": false,
+      "description": "Explicit light source in the scene.",
+      "properties": {
+        "colour": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "intensity": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/$defs/LightKind"
+        },
+        "positionM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rangeM": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "targetM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "MarkDepSpec": {
+      "additionalProperties": false,
+      "description": "Upstream mark dependency controlling execution order and scoped revisions.",
+      "properties": {
+        "mark": {
+          "type": "string"
+        },
+        "part": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "mark"
+      ],
+      "type": "object"
+    },
+    "MarkKind": {
+      "description": "Kind of mark on a made work that compositions attach to (`docs/CONCEPT.md`).",
+      "enum": [
+        "time",
+        "page",
+        "place"
+      ],
+      "type": "string"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "description": "An amount of money, in the form of cai's `price_limit`.",
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "currency": {
+          "description": "ISO 4217, three capital letters.",
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "NeedMarkSpec": {
+      "additionalProperties": false,
+      "description": "Mark requirement verified on a contracted part before attaching it.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarkKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "ObjectPrimitive": {
+      "description": "Primitive geometry shape for standalone or blockout scene objects.",
+      "enum": [
+        "box",
+        "cylinder",
+        "sphere",
+        "plane",
+        "cone",
+        "custom"
+      ],
+      "type": "string"
+    },
+    "ObjectSpec": {
+      "additionalProperties": false,
+      "description": "Placed 3D object, prop, or structure in the scene (`object:<id>` mark).",
+      "properties": {
+        "accent": {
+          "default": false,
+          "type": "boolean"
+        },
+        "colour": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "emissive": {
+          "default": false,
+          "type": "boolean"
+        },
+        "grounded": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "inputRole": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "markingLabel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OpacityMode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partRole": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "positionM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "primitive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectPrimitive"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rotationDeg": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "roughness": {
+          "format": "double",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sizeM": {
+          "$ref": "#/$defs/DimensionsM"
+        },
+        "supportId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "texturePartRole": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "sizeM",
+        "positionM"
+      ],
+      "type": "object"
+    },
+    "OpacityMode": {
+      "description": "Light transmission intent (`cdsc.opacity`).",
+      "enum": [
+        "opaque",
+        "translucent",
+        "transparent"
+      ],
+      "type": "string"
+    },
+    "PlaceKind": {
+      "description": "Purpose of a named spatial place in the scene.",
+      "enum": [
+        "stage",
+        "viewpoint",
+        "zone",
+        "portal",
+        "anchor"
+      ],
+      "type": "string"
+    },
+    "PlaceSpec": {
+      "additionalProperties": false,
+      "description": "Named location, spawn viewpoint, zone, or anchor inside the scene (`place:<id>` mark).",
+      "properties": {
+        "extentM": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionsM"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facingDeg": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlaceKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positionM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "positionM"
+      ],
+      "type": "object"
+    },
+    "ScaleTag": {
+      "description": "Provenance tag for measured or inferred spatial dimensions (`cdsc/guide.md`).",
+      "enum": [
+        "measured",
+        "seen",
+        "record",
+        "inferred"
+      ],
+      "type": "string"
+    },
+    "SceneMode": {
+      "description": "Target presentation mode for `virtual.scene`.",
+      "enum": [
+        "world",
+        "vr",
+        "ar",
+        "hologram"
+      ],
+      "type": "string"
+    },
+    "ScenePartSpec": {
+      "additionalProperties": false,
+      "description": "Contracted part (`cad.part`, `image.picture`, `sound.effect`) ordered through `make.parts`.",
+      "properties": {
+        "atSeconds": {
+          "description": "Optional trigger time in seconds for `sound.effect` when no time mark overrides it.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "brief": {
+          "additionalProperties": true,
+          "default": {},
+          "type": "object"
+        },
+        "entries": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Input"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "markDeps": {
+          "items": {
+            "$ref": "#/$defs/MarkDepSpec"
+          },
+          "type": "array"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "needsMarks": {
+          "items": {
+            "$ref": "#/$defs/NeedMarkSpec"
+          },
+          "type": "array"
+        },
+        "objectId": {
+          "description": "Optional target object id in `brief.objects` to receive this part.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "optional": {
+          "default": false,
+          "type": "boolean"
+        },
+        "outputRole": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placeId": {
+          "description": "Optional target place id in `brief.places` anchoring this part.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "positionM": {
+          "description": "Optional world position in metres (`[x, y, z]`) when placed standalone.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "preset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "rough": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "share": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "SoundCueSpec": {
+      "additionalProperties": false,
+      "description": "Spatial or ambient sound cue bound from an input role or contracted `sound.effect` part.",
+      "properties": {
+        "atSeconds": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gain": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "loop": {
+          "default": false,
+          "type": "boolean"
+        },
+        "objectId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partRole": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placeId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "positionM": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Complete brief for `virtual.scene`.",
+  "examples": [
+    {
+      "bounds": {
+        "x": 8.0,
+        "y": 4.0,
+        "z": 8.0
+      },
+      "camera": {
+        "fovDeg": 55.0,
+        "positionM": [
+          0.0,
+          1.6,
+          3.2
+        ],
+        "targetM": [
+          0.0,
+          0.8,
+          0.0
+        ]
+      },
+      "lights": [
+        {
+          "id": "key",
+          "intensity": 2.0,
+          "kind": "directional",
+          "positionM": [
+            3.0,
+            5.0,
+            4.0
+          ],
+          "targetM": [
+            0.0,
+            0.5,
+            0.0
+          ]
+        }
+      ],
+      "mode": "world",
+      "objects": [
+        {
+          "accent": true,
+          "grounded": true,
+          "id": "plinth",
+          "positionM": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "primitive": "box",
+          "sizeM": {
+            "x": 1.2,
+            "y": 0.9,
+            "z": 1.2
+          },
+          "title": "Central display plinth"
+        }
+      ],
+      "places": [
+        {
+          "facingDeg": 0.0,
+          "id": "entry",
+          "kind": "viewpoint",
+          "positionM": [
+            0.0,
+            0.0,
+            3.0
+          ],
+          "title": "Visitor spawn"
+        }
+      ],
+      "rights": {
+        "audience": "general",
+        "holder": "House",
+        "license": "CC-BY-4.0",
+        "territories": [
+          "001"
+        ]
+      },
+      "summary": "Walkable gallery room displaying a central floor-mounted pedestal and wall plaque.",
+      "title": "Pump gallery showcase"
+    }
+  ],
+  "properties": {
+    "actors": {
+      "items": {
+        "$ref": "#/$defs/ActorSpec"
+      },
+      "type": "array"
+    },
+    "alt": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "backdrops": {
+      "items": {
+        "$ref": "#/$defs/BackdropSpec"
+      },
+      "type": "array"
+    },
+    "bounds": {
+      "$ref": "#/$defs/DimensionsM"
+    },
+    "camera": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CameraSpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lights": {
+      "items": {
+        "$ref": "#/$defs/LightSpec"
+      },
+      "type": "array"
+    },
+    "mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SceneMode"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/ObjectSpec"
+      },
+      "type": "array"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/ScenePartSpec"
+      },
+      "type": "array"
+    },
+    "people": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "places": {
+      "items": {
+        "$ref": "#/$defs/PlaceSpec"
+      },
+      "type": "array"
+    },
+    "rights": {
+      "$ref": "#/$defs/BriefRights"
+    },
+    "scaleTag": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScaleTag"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sounds": {
+      "items": {
+        "$ref": "#/$defs/SoundCueSpec"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "bounds",
+    "rights"
+  ],
+  "title": "SceneBrief",
+  "type": "object"
+}
