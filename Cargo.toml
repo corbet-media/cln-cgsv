@@ -16,17 +16,17 @@ path = "src/main.rs"
 
 [dependencies]
 # Root media kit, nouns, store, door, parts, CLI.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Root colour math (sRGB/RGBA, WCAG 2 contrast, Machado CVD, OKLab distance).
-cgs-colour = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-colour = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # The GLB reader and mesh geometry this kitchen's checks ask.
-cgs-glb = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-glb = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # What of a description gives way when its colours cannot be kept together.
-cgs-design = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-design = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Root media header reader for image.picture inputs and textures.
-cgs-convert = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-convert = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Root tone parser and instruction builder for cdst descriptions.
-cgs-tone = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-tone = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Pure safe Rust glTF 2.0 JSON/GLB serializer used by the `cgsv-gltf` tool binary.
 gltf-json = { version = "1", features = ["extras", "names", "extensions", "KHR_lights_punctual", "KHR_materials_transmission"] }
 # Safe openat/O_NOFOLLOW/O_NONBLOCK path reads and writes in tools/gltf/.
@@ -38,7 +38,7 @@ serde_json = "1.0.154"
 
 [build-dependencies]
 # Stamps the commit into the binary so recipes pin the exact code that made them.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 
 [dev-dependencies]
 # Independent glTF 2.0 reader crate to verify `cgsv-gltf` GLB outputs in tests.
